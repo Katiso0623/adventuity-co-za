@@ -39,7 +39,7 @@ jobs:
         id: sync
         run: |
           test -f _hub/floodline/index.html || { echo "::error::floodline/index.html not found in adventuity-hub"; exit 1; }
-          rsync -a --delete --exclude '.git' --exclude '.github' --exclude '_hub' --exclude 'CNAME' --exclude 'README.md' --exclude '.nojekyll' _hub/floodline/ ./
+          rsync -a --delete --exclude '.git' --exclude '.github' --exclude '_hub' --exclude 'CNAME' --exclude 'README.md' --exclude '.nojekyll' --exclude '/capacity/' _hub/floodline/ ./
           rm -rf _hub
           echo "www.adventuity.co.za" > CNAME
           touch .nojekyll
